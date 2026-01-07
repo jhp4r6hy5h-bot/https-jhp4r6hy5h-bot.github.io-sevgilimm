@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google</title>
+
+<style>
+body{margin:0;font-family:Arial,sans-serif}
+
+/* LOCK */
+#lock{
+height:100vh;
+background:#ff5fa2;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white
+}
+#lock input,#lock button{
+padding:12px;
+font-size:16px;
+border:none;
+border-radius:20px;
+margin-top:10px
+}
+
+/* GOOGLE */
+#google{display:none;padding:20px;text-align:center}
+#logo{font-size:60px;margin-top:40px}
+#search{
+width:90%;max-width:500px;
+padding:14px;
+border-radius:25px;
+border:1px solid #ccc
+}
+
+/* TABS */
+#tabs{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+border-bottom:1px solid #ddd
+}
+#tabs button{
+background:none;border:none;padding:10px;cursor:pointer
+}
+#tabs button.active{
+color:#1a73e8;
+border-bottom:3px solid #1a73e8
+}
+
+.section{display:none;padding:20px}
+
+/* IMAGES */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+gap:10px
+}
+.grid img{
+width:100%;
+border-radius:10px
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lock">
+<h3>Şifre</h3>
+<input id="pass" placeholder="Tarih">
+<button onclick="check()">GİR</button>
+</div>
+
+<!-- GOOGLE -->
+<div id="google">
+<div id="logo">Google</div>
+<p>dünyanın en güzel kızını bulmama yardımcı olur musun?</p>
+<input id="search" value="dünyanın en güzel kızı">
+
+<div id="tabs">
+<button class="active" onclick="show('img',this)">Fotoğraflar</button>
+<button onclick="show('news',this)">Haberler</button>
+<button onclick="show('music',this)">Müzik</button>
+<button onclick="show('date',this)">Tarih</button>
+</div>
+
+<!-- IMAGES -->
+<div id="img" class="section" style="display:block">
+<div class="grid">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+<img src="foto6.jpg">
+<img src="foto7.jpg">
+<img src="foto8.jpg">
+</div>
+</div>
+
+<!-- NEWS -->
+<div id="news" class="section">
+<button onclick="openLetter()">Zarfı Aç</button>
+<p id="letter"></p>
+</div>
+
+<!-- MUSIC -->
+<div id="music" class="section">
+<p>sana karşı hislerimi en çok yansıtan ve sözlerinde seni bulduğum şarkı bu olduğu için seçtim</p>
+<button onclick="playMusic()">▶ Müziği Çal</button>
+<audio id="song" src="sarki.mp3"></audio>
+</div>
+
+<!-- DATE -->
+<div id="date" class="section">
+<h3>⏳ Birlikte Geçen Süre</h3>
+<p id="timeText" style="font-size:18px;margin-top:15px"></p>
+</div>
+
+</div>
+
+<script>
+const valid=["16.07.2025","16.07.25","16.07","16/07","16/07/2025","16/07/25"];
+
+function check(){
+if(valid.includes(pass.value.trim())){
+lock.style.display="none";
+google.style.display="block";
+}else alert("Yanlış");
+}
+
+function show(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.style.display="none");
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById(id).style.display="block";
+}
+
+function openLetter(){
+letter.innerText="İYİ Kİ DOĞDUN SEVGİLİM. SENİ ÇOK SEVİYORUM. İYİ Kİ HAYATIMA GİRDİN. İYİ Kİ VARSIN.";
+}
+
+function playMusic(){
+document.getElementById("song").play();
+}
+
+/* DATE COUNTER – YIL YOK */
+function updateTime(){
+const start=new Date(2025,6,16,13,0,0); // 16 Temmuz 2025 13:00
+const now=new Date();
+
+let months=(now.getFullYear()-start.getFullYear())*12+(now.getMonth()-start.getMonth());
+let days=now.getDate()-start.getDate();
+
+if(days<0){
+months--;
+const prevMonthDays=new Date(now.getFullYear(),now.getMonth(),0).getDate();
+days+=prevMonthDays;
+}
+
+const diff=now-start;
+const hours=Math.floor(diff/(1000*60*60))%24;
+const minutes=Math.floor(diff/(1000*60))%60;
+const seconds=Math.floor(diff/1000)%60;
+
+document.getElementById("timeText").innerHTML=
+`⏳ <b>${months}</b> ay 
+<b>${days}</b> gün<br>
+<b>${hours}</b> saat 
+<b>${minutes}</b> dakika 
+<b>${seconds}</b> saniyedir birlikteyiz 💞`;
+}
+
+setInterval(updateTime,1000);
+updateTime();
+</script>
+
+</body>
+</html>
